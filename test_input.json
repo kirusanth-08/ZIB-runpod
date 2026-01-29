@@ -1,0 +1,141 @@
+{
+  "9": {
+    "inputs": {
+      "filename_prefix": "output",
+      "images": [
+        "65",
+        0
+      ]
+    },
+    "class_type": "SaveImage",
+    "_meta": {
+      "title": "Save Image"
+    }
+  },
+  "62": {
+    "inputs": {
+      "clip_name": "qwen_3_4b.safetensors",
+      "type": "lumina2",
+      "device": "default"
+    },
+    "class_type": "CLIPLoader",
+    "_meta": {
+      "title": "Load CLIP"
+    }
+  },
+  "63": {
+    "inputs": {
+      "vae_name": "ae.safetensors"
+    },
+    "class_type": "VAELoader",
+    "_meta": {
+      "title": "Load VAE"
+    }
+  },
+  "65": {
+    "inputs": {
+      "samples": [
+        "69",
+        0
+      ],
+      "vae": [
+        "63",
+        0
+      ]
+    },
+    "class_type": "VAEDecode",
+    "_meta": {
+      "title": "VAE Decode"
+    }
+  },
+  "66": {
+    "inputs": {
+      "unet_name": "z_image_bf16.safetensors",
+      "weight_dtype": "default"
+    },
+    "class_type": "UNETLoader",
+    "_meta": {
+      "title": "Load Diffusion Model"
+    }
+  },
+  "67": {
+    "inputs": {
+      "text": "📸 Subject:\nA white male model in his late 30s with fair skin, soft natural freckles, and light blonde curly hair sitting loosely and slightly unruly. He has a minimal, naturally grown beard and mustache, adding subtle texture. His expression remains neutral and detached — calm, observant, emotionally unreadable.\n\n⸻\n🧥 Styling:\n• Clothing:\n• A casual checkered button-up shirt worn open, pattern subtle and slightly desaturated (black-and-white or muted earth tones).\n• A plain white T-shirt underneath, clean and unbranded, visible at the neckline and chest.\n• The layers feel everyday and familiar, intentionally contrasting with the futuristic framing.\n• Accessories:\n• Clear glass eyewear remains the focal point — thick, transparent wraparound frames with a futuristic, slightly oversized shape.\n• No piercings, no jewelry, no additional accessories.\n\n⸻\n📷 Photography & Composition:\n• Lens: Extreme wide-angle or subtle fisheye lens used at close range, exaggerating the curvature of the forehead and eyewear while gently pulling the lower face downward.\n• Angle: Shot from slightly above and front-facing, compressing the shoulders and enlarging the head, maintaining the same distortion and perspective as before.\n• Lighting: Crisp studio lighting from above and both sides, revealing real skin texture, fine facial hair, and reflections within the clear frames. Clothing textures remain natural and unstyled. Background transitions smoothly from white to very light grey, with no visible shadows.\n• Framing: Tight crop with the head dominating the frame, edges slightly distorted, no visible environment beyond the neutral backdrop.\n\n⸻\n🧠 Mood & Vibe:\n• Familiar clothing inside an unfamiliar future\n• Everyday identity framed as a specimen\n• Soft humanity inside clinical precision\n• Feels like a future editorial testing how normalcy reads under extreme visual control — quiet, restrained, and deliberately unexpressive",
+      "clip": [
+        "62",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Positive Prompt)"
+    }
+  },
+  "68": {
+    "inputs": {
+      "width": 1024,
+      "height": 1280,
+      "batch_size": 1
+    },
+    "class_type": "EmptySD3LatentImage",
+    "_meta": {
+      "title": "EmptySD3LatentImage"
+    }
+  },
+  "69": {
+    "inputs": {
+      "seed": 804751572426804,
+      "steps": 25,
+      "cfg": 5,
+      "sampler_name": "dpmpp_2m",
+      "scheduler": "sgm_uniform",
+      "denoise": 1,
+      "model": [
+        "70",
+        0
+      ],
+      "positive": [
+        "67",
+        0
+      ],
+      "negative": [
+        "71",
+        0
+      ],
+      "latent_image": [
+        "68",
+        0
+      ]
+    },
+    "class_type": "KSampler",
+    "_meta": {
+      "title": "KSampler"
+    }
+  },
+  "70": {
+    "inputs": {
+      "shift": 3,
+      "model": [
+        "66",
+        0
+      ]
+    },
+    "class_type": "ModelSamplingAuraFlow",
+    "_meta": {
+      "title": "ModelSamplingAuraFlow"
+    }
+  },
+  "71": {
+    "inputs": {
+      "text": "no distortion, weird pixel, plastic skin, smooth skin, no weird eyes, hands, no unrealistic floating objects, no extra limbs",
+      "clip": [
+        "62",
+        0
+      ]
+    },
+    "class_type": "CLIPTextEncode",
+    "_meta": {
+      "title": "CLIP Text Encode (Negative Prompt)"
+    }
+  }
+}
